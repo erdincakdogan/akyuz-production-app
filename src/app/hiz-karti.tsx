@@ -53,7 +53,7 @@ export default function HizKartiScreen() {
               <View style={styles.cardBottom}>
                 <Text style={styles.meta}>
                   Pişme {formatNumber(m.actualBakeMin, 1)} dk · Net{' '}
-                  {formatNumber(m.netTonsPerShift, 2)} t/vardiya
+                  {formatNumber(m.netTonsPerShift, 2)} t / 8 saat
                 </Text>
                 <View
                   style={[styles.pill, ok ? styles.pillOk : styles.pillWarn]}

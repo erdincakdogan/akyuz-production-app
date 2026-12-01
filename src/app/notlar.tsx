@@ -33,7 +33,7 @@ export default function NotlarScreen() {
             style={styles.input}
             multiline
             textAlignVertical="top"
-            placeholder="Vardiya notları, arıza, gözlem…"
+            placeholder="Üretim notları, arıza, gözlem…"
             placeholderTextColor={colors.muted}
             value={notes}
             editable={notesReady}

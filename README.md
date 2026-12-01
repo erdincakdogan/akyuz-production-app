@@ -12,13 +12,13 @@ Expo (React Native / TypeScript) uygulaması: bisküvi üretim hatları için Ex
 
 | Sekme | İçerik |
 |-------|--------|
-| **Özet** | Hedef kalıp RPM (H-05), pişme durumu, net kg/saat, ton/vardiya |
+| **Özet** | Hedef kalıp RPM (H-05), pişme durumu, net kg/saat, ton / 8 saat |
 | **Parametreler** | P-01…P-16 elle düzenleme (P-03 türetilir) |
 | **Hız Kartı** | SNR-01…08 senaryoları; dokunarak P-10/P-13 uygula |
 | **Stiks OEE** | Choco Stiks hat kapasitesi + günlük performans (kutulama 60 kutu/dk) |
 | **Notlar** | Serbest metin, AsyncStorage |
 
-Manuel giriş; backend yok. Choco Buns formülleri Excel v4 özeti ile aynıdır. Stiks OEE ayrı modeldir (tray = kutu).
+Manuel giriş; backend yok. Choco Buns formülleri Excel v4 özeti ile aynıdır. Stiks OEE ayrı modeldir (tray = kutu). Tek çalışma günü (8 saat); UI’da vardiya alanı yok.
 
 ## Başlatma
 
@@ -42,6 +42,25 @@ npm run sanity
 npm run sanity:stiks   # yalnız Stiks
 npm run typecheck
 ```
+
+## İç dağıtım (EAS — preview)
+
+Mağaza dışı APK / iOS ad-hoc için `eas.json` içinde `preview` profili (`distribution: internal`) tanımlı.
+
+```bash
+npm install
+npm install -g eas-cli   # veya: npx eas-cli@latest …
+eas login
+eas build:configure      # Expo projesi bağlar; app.json’a projectId yazar
+eas build --profile preview --platform android
+# iOS (Apple Developer + cihaz UDID gerekir):
+eas device:create        # bir kez; test cihazı kaydı
+eas build --profile preview --platform ios
+```
+
+Build bitince Expo CLI / dashboard kurulum linki verir. CI için `EXPO_TOKEN` (Expo account token) gerekir; bu ortamda token yoksa build çalıştırılmaz.
+
+Ayrıntılı adımlar: proje store `docs/eas-internal-distribution.md`.
 
 ## Kaynak
 
