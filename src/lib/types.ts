@@ -52,9 +52,9 @@ export interface Metrics {
   scrapKgPerHour: number;
   /** H-13 */
   netPackedKgPerHour: number;
-  /** H-14 — 8h shift */
+  /** H-14 — net tons over 8 hours (single workday; Excel “shift” cell) */
   netTonsPerShift: number;
-  /** H-15 — 3 shifts */
+  /** H-15 — Excel day total (historically 3× H-14); UI labels avoid “vardiya” */
   netTonsPerDay: number;
   /** K-01 */
   bakeStatus: BakeStatus;

@@ -61,7 +61,7 @@ export default function OzetScreen() {
             value={`${formatNumber(metrics.netPackedKgPerHour, 1)} kg`}
           />
           <Metric
-            label="Ton/vardiya (H-14)"
+            label="Ton / 8 saat (H-14)"
             value={`${formatNumber(metrics.netTonsPerShift, 2)} t`}
           />
           <Metric
